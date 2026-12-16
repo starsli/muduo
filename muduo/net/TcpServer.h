@@ -80,7 +80,7 @@ class TcpServer : noncopyable
   { connectionCallback_ = cb; }
 
   /// Set message callback.
-  /// Not thread safe.
+  /// Not thread safe.2
   void setMessageCallback(const MessageCallback& cb)
   { messageCallback_ = cb; }
 
