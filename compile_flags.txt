@@ -1,0 +1,17 @@
+# clangd 的全局编译参数：无需 CMake 生成 compile_commands.json 也能正常跳转
+# -I. 让 #include "muduo/net/EventLoop.h" 这类以项目根为基准的写法能被解析
+-std=c++11
+-I.
+# Windows 上缺失的 Boost / Linux 系统头文件的最小桩，仅供跳转用（不影响 Linux 真实构建）
+-I./clangd_stubs
+-DCHECK_PTHREAD_RETURN_VALUE
+-D_FILE_OFFSET_BITS=64
+# MinGW 的 signal.h 在 -std=c++11(__STRICT_ANSI__) 下不暴露 SIGPIPE，这里补上（Linux 下 SIGPIPE=13）
+-DSIGPIPE=13
+# 使用 CLion 自带的 MinGW GCC 13.1.0 作为标准库来源（按需修改路径）
+--target=x86_64-w64-windows-gnu
+-isystemC:/Program Files/JetBrains/CLion 2024.1.4/bin/mingw/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++
+-isystemC:/Program Files/JetBrains/CLion 2024.1.4/bin/mingw/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32
+-isystemC:/Program Files/JetBrains/CLion 2024.1.4/bin/mingw/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward
+-isystemC:/Program Files/JetBrains/CLion 2024.1.4/bin/mingw/lib/gcc/x86_64-w64-mingw32/13.1.0/include
+-isystemC:/Program Files/JetBrains/CLion 2024.1.4/bin/mingw/x86_64-w64-mingw32/include

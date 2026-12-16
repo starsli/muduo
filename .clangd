@@ -1,0 +1,8 @@
+# clangd 配置：本仓库仅用于在 Windows 上阅读/跳转 muduo 源码
+Diagnostics:
+  # 仓库自带的 .clang-tidy 含有新版 clangd 不识别的旧键，直接禁用 tidy 避免噪音
+  ClangTidy:
+    Remove: ['*']
+  # 关闭 include-cleaner 的“未使用 include / 缺少 include”提示
+  UnusedIncludes: None
+  MissingIncludes: None
